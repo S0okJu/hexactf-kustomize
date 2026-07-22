@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: challenge-operator-local-rolebinding
+  namespace: challenge
+  labels:
+    app: challenge-operator
+subjects:
+  - kind: ServiceAccount
+    name: challenge-operator-sa
+    namespace: challenge
+roleRef:
+  kind: Role
+  name: challenge-operator-local-role
+  apiGroup: rbac.authorization.k8s.io

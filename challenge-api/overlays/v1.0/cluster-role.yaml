@@ -1,0 +1,8 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: challenge-api-role
+rules:
+- apiGroups: ["apps.hexactf.io"]
+  resources: ["challenges"]
+  verbs: ["create", "get", "list", "watch", "update", "patch", "delete"]

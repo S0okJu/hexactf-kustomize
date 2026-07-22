@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: challenge
+
+resources:
+  - ../local
+
+patches:
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: challenge-operator
+      spec:
+        template:
+          spec:
+            containers:
+              - name: challenge-operator
+                image: host.docker.internal:5001/challenge-operator:local
+                imagePullPolicy: IfNotPresent

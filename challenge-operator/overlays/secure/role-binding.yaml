@@ -1,0 +1,16 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: challenge-operator-secure-rolebinding
+  namespace: challenge
+  labels:
+    app: challenge-operator
+    security-profile: secure
+subjects:
+  - kind: ServiceAccount
+    name: challenge-operator-sa
+    namespace: challenge
+roleRef:
+  kind: Role
+  name: challenge-operator-secure-role
+  apiGroup: rbac.authorization.k8s.io

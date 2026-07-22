@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: challenge-api
+  namespace: hexactf
+  labels:
+    app: challenge-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: challenge-api
+  template:
+    metadata:
+      labels:
+        app: challenge-api
+    spec:
+      serviceAccountName: challenge-api
+      automountServiceAccountToken: true
+      containers:
+        - name: challenge-api
+          image: host.docker.internal:5001/challenge-api:local
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: challenge-api-secrets
+          ports:
+            - containerPort: 5001
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          volumeMounts:
+            - name: kubeconfig
+              mountPath: /root/.kube
+              readOnly: true
+      volumes:
+        - name: kubeconfig
+          hostPath:
+            path: /tmp/k

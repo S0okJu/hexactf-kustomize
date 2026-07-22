@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: challenge
+
+resources:
+  - namespace.yaml
+  - service-account.yaml
+  - cluster-role.yaml
+  - cluster-role-binding.yaml
+  - deployment.yaml
+  - metrics-service.yaml
+
+images:
+  - name: challenge-operator:local
+    newName: host.docker.internal:5001/challenge-operator
+    newTag: local
+
+secretGenerator:
+  - name: challenge-operator-secrets
+    literals:
+      - KAFKA_BROKERS=localhost:9092
+      - KAFKA_BOOTSTRAP_SERVERS=localhost:9092
+      - KAFAK_GROUP_ID=challenge-consumer-group
+      - KAFKA_TOPIC=challenge-status
+      - LOKI_HOST=localhost
+    options:
+      disableNameSuffixHash: true

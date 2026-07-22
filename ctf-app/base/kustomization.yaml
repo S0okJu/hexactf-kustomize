@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- statefulset.yaml
+- service.yaml
+- service-headless.yaml
+
+labels:
+- includeSelectors: true
+  pairs:
+    app.kubernetes.io/name: ctf-app
+    app.kubernetes.io/part-of: hexactf

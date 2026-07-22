@@ -1,0 +1,2 @@
+overlays/*/config/*.env
+!overlays/*/config/*.env.example

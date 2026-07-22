@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace-hexactf.yaml
+  - namespace-challenge.yaml
+  - service-account.yaml
+  - cluster-role.yaml
+  - cluster-role-binding.yaml
+  - service.yaml
+  - deployment.yaml
+
+secretGenerator:
+  - name: challenge-api-secrets
+    namespace: hexactf
+    literals:
+      - DB_HOST=mariadb.hexactf.svc.cluster.local
+      - DB_PORT=3306
+      - DB_NAME=challenge_db
+      - DB_USER=challenge_user
+      - DB_PASSWORD=challenge_password
+      - KAFKA_BOOTSTRAP_SERVERS=localhost:9092
+      - KAFKA_TOPIC=challenge-status
+      - KAFKA_GROUP_ID=challenge-consumer-group
+      - LOKI_HOST=localhost
+      - TZ=Asia/Seoul
+    options:
+      disableNameSuffixHash: true

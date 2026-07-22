@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: challenge-api
+  namespace: hexactf
+  labels:
+    app: challenge-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: challenge-api
+  template:
+    metadata:
+      labels:
+        app: challenge-api
+    spec:
+      serviceAccountName: challenge-api
+      automountServiceAccountToken: true
+      containers:
+        - name: challenge-api
+          image: 10.0.10.156:30002/hexactf/challenge-api:latest
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: challenge-api-secrets
+          ports:
+            - containerPort: 5001
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

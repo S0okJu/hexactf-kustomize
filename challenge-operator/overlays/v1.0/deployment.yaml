@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: challenge-operator
+  namespace: challenge
+  labels:
+    app: challenge-operator
+    security-profile: vuln
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: challenge-operator
+  template:
+    metadata:
+      labels:
+        app: challenge-operator
+        security-profile: vuln
+    spec:
+      serviceAccountName: challenge-operator-sa
+      securityContext:
+        runAsUser: 65532
+        runAsGroup: 65532
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: challenge-operator
+          image: host.docker.internal:5001/challenge-operator:local
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DEVELOPMENT
+              value: "false"
+            - name: METRICS_ADDR
+              value: ":8080"
+            - name: LOG_LEVEL
+              value: "info"
+            - name: WATCH_NAMESPACE
+              value: "challenge"
+          envFrom:
+            - secretRef:
+                name: challenge-operator-secrets
+          ports:
+            - name: metrics
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]

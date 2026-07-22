@@ -1,0 +1,30 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: hexactf
+
+resources:
+  - namespace.yaml
+  - ../../base
+
+labels:
+  - includeTemplates: true
+    pairs:
+      app.kubernetes.io/version: v1.0
+
+images:
+  - name: ctf-app
+    newName: registry.example.com/hexactf/ctf-app
+    newTag: v1.0
+
+secretGenerator:
+  - name: ctf-app-secrets
+    literals:
+      - DATABASE_URL=replace-me
+      - SMTP_HOST=replace-me
+      - SMTP_USER=replace-me
+      - SMTP_PASSWORD=replace-me
+
+replicas:
+  - name: ctf-app
+    count: 1

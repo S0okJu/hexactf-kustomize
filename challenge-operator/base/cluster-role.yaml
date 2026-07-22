@@ -1,0 +1,26 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: challenge-operator-role
+  namespace: challenge
+  labels:
+    app: challenge-operator
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: [""]
+    resources: ["services"]
+    verbs: ["get", "list", "watch", "create", "delete"]
+  - apiGroups: ["apps.hexactf.io"]
+    resources: ["challenges"]
+    verbs: ["get", "list", "watch", "patch", "update", "delete"]
+  - apiGroups: ["apps.hexactf.io"]
+    resources: ["challenges/status"]
+    verbs: ["get", "patch", "update"]
+  - apiGroups: ["apps.hexactf.io"]
+    resources: ["challenges/finalizers"]
+    verbs: ["update"]
+  - apiGroups: ["apps.hexactf.io"]
+    resources: ["challengedefinitions"]
+    verbs: ["get", "list", "watch"]
